@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buat Sengg Accu ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100svh;min-height:100svh;overflow:hidden;display:flex;justify-content:center;align-items:center;background:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)),url('./img/Koran.jpeg') center 45% / cover no-repeat}
+.slide{display:none;flex-direction:column;align-items:center;width:100%;height:100%;justify-content:center;position:absolute;top:0;left:0;z-index:10;padding:20px}.slide.active{display:flex}
+.container-amplop{display:flex;flex-direction:column;align-items:center;gap:32px}
+.envelope-wrapper{cursor:pointer;perspective:1000px;z-index:20;transform:translateZ(0)}
+.envelope{position:relative;width:190px;height:120px;background:#f3a6b5;border-radius:0 0 12px 12px;box-shadow:0 10px 20px rgba(0,0,0,.3)}
+.envelope::before{content:'';position:absolute;top:0;left:0;border-left:95px solid transparent;border-right:95px solid transparent;border-top:65px solid #d46a83;transform-origin:top;transition:transform .4s ease;z-index:3}
+.envelope::after{content:'';position:absolute;bottom:0;left:0;border-left:95px solid #f8b9c5;border-right:95px solid #f8b9c5;border-bottom:60px solid #f3a6b5;border-top:60px solid transparent;border-radius:0 0 12px 12px;z-index:2}
+.envelope.open::before{transform:rotateX(180deg);z-index:1}
+.letter{position:absolute;bottom:5px;left:10px;width:170px;height:100px;background:white;border-radius:8px;z-index:1;transition:transform .5s ease;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px}
+.envelope.open .letter{transform:translateY(-60px);z-index:4}
+.btn-buka{background:linear-gradient(135deg,#d46a83,#ff7b94);color:white;border:2.5px solid white;padding:12px 40px;font-size:1.05rem;font-weight:700;border-radius:30px;cursor:pointer;box-shadow:0 5px 15px rgba(212,106,131,.4);transition:all .3s;z-index:20;position:relative}
+.btn-buka:hover{transform:scale(1.08)}
+.game-container{background:rgba(30,24,47,.92);border:2px solid #fff;border-radius:24px;padding:25px;width:92%;max-width:380px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.5)}
+.game-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.card{aspect-ratio:1;background:transparent;perspective:1000px;cursor:pointer}.card-inner{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.card-front,.card-back{position:absolute;inset:0;backface-visibility:hidden;border:2px solid #fff;border-radius:14px;overflow:hidden}
+.card-front{background:rgba(255,255,255,.08);display:flex;justify-content:center;align-items:center;color:#fff;font-size:20px}
+.card-back{transform:rotateY(180deg);background:#fff;display:flex;justify-content:center;align-items:center}
+.card-back img{width:100%;height:100%;object-fit:cover;display:block}
+.card.flipped .card-inner,.card.matched .card-inner{transform:rotateY(180deg)}.card.matched{opacity:.4;pointer-events:none}
+.kue-container{background:rgba(255,255,255,.15);backdrop-filter:blur(10px);border:2px solid rgba(255,255,255,.4);border-radius:24px;padding:30px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3);color:white}
+.cake{font-size:5.5rem;margin:18px 0;position:relative;display:inline-block;line-height:1}
+.flame{position:absolute;top:-23px;left:50%;transform:translateX(-50%);font-size:2.4rem;animation:flicker .25s ease-in-out infinite alternate;z-index:2}
+@keyframes flicker{0%{transform:translateX(-50%) scale(0.95) rotate(-1deg)}100%{transform:translateX(-50%) scale(1.1) rotate(1deg)}}
+.kado-container{background:rgba(255,255,255,.15);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.4);border-radius:24px;padding:25px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.3);color:white}
+.kado-gif{width:140px;height:140px;object-fit:contain;margin:0 auto 15px;display:block;border-radius:16px;background:transparent !important;border:none}
+.kado-text{font-size:1.35rem;font-weight:700;margin-bottom:8px}
+.kado-area{position:relative;width:100%;height:160px;margin-top:10px;overflow:hidden}
+.btn-kado{position:absolute;padding:10px 24px;font-size:1rem;font-weight:700;border-radius:30px;border:2px solid white;cursor:pointer;transition:all .2s ease}
+#btnMau{background:linear-gradient(135deg,#d46a83,#ff7b94);color:white;left:20px;top:20px;z-index:5}
+#btnEngga{background:rgba(255,255,255,.2);color:white;right:20px;top:20px}
+.surat-box{background:rgba(255,255,255,.15);backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.4);border-radius:24px;padding:25px;width:90%;max-width:360px;color:white;text-align:left;max-height:82vh;overflow-y:auto;scroll-behavior:smooth}
+.avatar{width:80px;height:80px;border-radius:50%;border:2px solid rgba(255,255,255,.7);overflow:hidden;margin:0 auto 12px;background:#fff}.avatar img{width:100%;height:100%;object-fit:cover}
+.surat-title{text-align:center;font-size:1.3rem;font-weight:700;margin-bottom:12px}.surat-text{font-size:.92rem;line-height:1.65;white-space:pre-wrap;min-height:80px}
+.bubble{position:absolute;border:2px solid rgba(255,255,255,.2);border-radius:50%;bottom:-60px;animation:floatUp linear infinite;z-index:1;pointer-events:none}@keyframes floatUp{0%{transform:translateY(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateY(-110vh);opacity:0}}
+
+/* MY GIRL ZIGZAG */
+#overlayMyGirl{position:fixed;inset:0;background:rgba(0,0,0,0.82);backdrop-filter:blur(6px);z-index:99999;display:none;justify-content:center;align-items:center;flex-direction:column}
+#overlayMyGirl.show{display:flex !important}
+.overlay-content{display:flex;gap:22px;justify-content:center;align-items:center;width:95%;max-width:360px;height:200px;}
+.mygirl-item{width:105px;text-align:center;animation:popMyGirl 0.6s ease forwards;opacity:0;}
+.mygirl-item:nth-child(1){align-self:flex-start;transform:translateY(-30px);animation-delay:0.1s;}
+.mygirl-item:nth-child(2){align-self:flex-end;transform:translateY(30px);animation-delay:0.35s;}
+.mygirl-item:nth-child(3){align-self:flex-start;transform:translateY(-15px);animation-delay:0.6s;}
+.mygirl-item img{width:95px;height:95px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px #fff,0 0 40px #ff6b9a;background:#fff;object-fit:cover}
+.mygirl-item span{display:block;margin-top:8px;font-size:0.75rem;font-weight:800;color:#fff;text-shadow:0 0 8px rgba(255,255,255,0.8)}
+@keyframes popMyGirl{0%{transform:scale(0);opacity:0}60%{transform:scale(1.2);opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* SLIDE BOONG BARU */
+.boong-container{background:rgba(30,24,47,0.95);border:2px solid #fff;border-radius:24px;padding:30px 20px;width:90%;max-width:360px;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.4);color:white;animation:popMyGirl 0.5s ease}
+.boong-gif{width:120px;height:120px;object-fit:contain;margin:0 auto 15px;display:block;border-radius:50%;background:#fff}
+.boong-title{font-size:1.35rem;font-weight:800;color:#fff;line-height:1.3}
+</style>
+</head>
+<body>
+<div class="slide active" id="slide1">
+<div class="container-amplop">
+<div class="envelope-wrapper" onclick="bukaSurat()"><div class="envelope" id="envelope"><div class="letter"><p style="font-weight:800;color:#ff3b7a;font-size:20px;line-height:1.1">Alloo...</p><p style="font-weight:800;color:#1e1e1e;font-size:24px;line-height:1.1;margin-top:6px">Sayangg❤️</p></div></div></div>
+<button type="button" class="btn-buka" onclick="bukaSurat()">Buka</button>
+</div></div>
+
+<div class="slide" id="slide2">
+<div class="game-container"><h2 style="color:#fff;font-size:1.35rem">Cocokin Foto 🫶</h2><p style="color:#ddd;font-size:.88rem;margin:6px 0 0">Balik kartu yang sama ya sayang 🥺</p><div class="game-grid" id="grid"></div></div></div>
+
+<div class="slide" id="slide3">
+<div class="kue-container"><h3 style="font-size:1.3rem">Yeayyy Tiup Lilin 🎉</h3><div class="cake"><span class="flame" id="lilin-api">🔥</span>🎂</div><p style="font-size:.9rem;margin-bottom:18px;color:#eee">Tarik Nafas dalam-dalam<br>lalu tiup lilinnya yaa! 🥺</p><button type="button" class="btn-buka" onclick="tiupLilin()">Tiup Lilin 🎂</button></div></div>
+
+<div class="slide" id="slideKado">
+<div class="kado-container">
+<img class="kado-gif" src="https://htmlku.com/0/panda/mikir.gif" alt="dudu">
+<div class="kado-text">Kamu mau kado ndaa? 🥺</div>
+<p style="font-size:.85rem;color:#eee;margin-bottom:10px">Pilih jujur yaa...</p>
+<div class="kado-area" id="kadoArea"><button class="btn-kado" id="btnMau">Mauu ❤️</button><button class="btn-kado" id="btnEngga" onclick="pilihEngga()">Engga 🙈</button></div>
+<p id="teksKabur" style="font-size:.8rem;color:#ffd1dc;margin-top:5px;height:18px"></p>
+</div></div>
+
+<div class="slide" id="slideEngga">
+<div class="kado-container">
+<img class="kado-gif" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdTBqaDJjangybWk3aTA4Zms5NTZnNjVpNDl3ZzVjdHR5d2c5bDY3dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MU7ctMLjgLD8aDg0Lc/giphy.gif" alt="dudu sedih">
+<div class="kado-text" style="font-size:1.2rem">Kenapaaa Ndaaa ai Kamu 🥺</div>
+<p style="font-size:.88rem;color:#eee;line-height:1.5;margin-bottom:15px">Kamu Ndaaa Mauu Kadoo dari Akau Yaaa 😭<br>Kamuuu Takutt Ngerepotinn aku kahh<br>Ndaaaa ngerepotinn kokk sengg <br>Benerannn Ndaa mauuu ? 😭 </p>
+<button type="button" class="btn-buka" onclick="balikDariEngga()" style="padding:10px 25px;font-size:.95rem">Ya udah mau deh 🥰</button>
+</div></div>
+
+<!-- SLIDE BARU - TAPI BOONG KAYA DI SCREENSHOT -->
+<div class="slide" id="slideBoong">
+<div class="boong-container">
+<img class="boong-gif" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExcHRvbXMycGh0b3E0Y3l3YmUydXF5c3h6Z2prbjBzdDN2cGxzbTdmMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/UW2trnVEAftqckaHCI/giphy.gif" alt="bubu kaget">
+<div class="boong-title">Mau Kado Yaaa<br>Tapi Boong! 😝❤️</div>
+<p style="font-size:1rem;color:#fff;margin-top:10px">Gajadi ngasih kado 😝❤️</p>
+<p style="font-size:0.8rem;color:#aaa;margin-top:12px">hehe canda...</p>
+</div>
+</div>
+
+<div class="slide" id="slide4">
+<div class="surat-box">
+<div class="avatar"><img src="https://feeldreams.github.io/cilukba.gif"></div>
+<div class="surat-title">Ada Yang Nambah Umur NIhhh 🥳🥳<br><br></div>
+<div class="surat-text" id="typing-text"></div>
+<div id="balasWaBox" style="display:none; margin-top:18px; text-align:center;">
+  <a id="btnWa" href="#" target="_blank" style="display:inline-flex; align-items:center; gap:8px; background:linear-gradient(135deg,#25D366,#128C7E); color:white; padding:10px 22px; border-radius:30px; font-weight:700; text-decoration:none; box-shadow:0 5px 15px rgba(37,211,102,0.4); font-size:0.9rem;">💬 Balas</a>
+</div>
+</div></div>
+
+<audio id="musik" src="./Final.mpeg" preload="auto" loop></audio>
+<audio id="laguSurat" src="./its-you.mp3" preload="auto"></audio>
+
+<div id="overlayMyGirl">
+  <div class="overlay-content">
+    <div class="mygirl-item"><img src="https://htmlku.com/0/peach/peachlove.webp"><span>My Girl</span></div>
+    <div class="mygirl-item"><img src="https://htmlku.com/0/panda/hearthappy.gif"><span>My Girl</span></div>
+    <div class="mygirl-item"><img src="https://htmlku.com/0/panda/panah.gif"><span>My Girl</span></div>
+  </div>
+</div>
+
+<script>
+var slide1=document.getElementById('slide1'),slide2=document.getElementById('slide2'),slide3=document.getElementById('slide3'),slideKado=document.getElementById('slideKado'),slideEngga=document.getElementById('slideEngga'),slideBoong=document.getElementById('slideBoong'),slide4=document.getElementById('slide4');
+var musik = document.getElementById('musik');
+var laguSurat = document.getElementById('laguSurat');
+// hilangkan jeda di akhir lagu
+musik.addEventListener('timeupdate', function(){
+  if(musik.currentTime > musik.duration - 0.15){
+    musik.currentTime = 0;
+    musik.play();
+  }
+});
+musik.loop = false;
+laguSurat.addEventListener('timeupdate', function(){
+  if(laguSurat.duration && laguSurat.currentTime > laguSurat.duration - 0.15){
+    laguSurat.currentTime = 0;
+    laguSurat.play();
+  }
+});
+// === GANTI LAGU PAS SURAT MULAI ===
+var sudahGantiLagu = false;
+function gantiLaguKeSurat(){
+  if(sudahGantiLagu) return;
+  sudahGantiLagu = true;
+  if(!laguSurat) return;
+  // Kalau lagu LDR lagi gak jalan, langsung play It's You aja
+  if(musik.paused){
+    laguSurat.currentTime = 0;
+    laguSurat.volume = 0.7;
+    laguSurat.play().catch(function(){});
+    return;
+  }
+  // Fade out LDR pelan-pelan
+  var fadeOut = setInterval(function(){
+    if(musik.volume > 0.05){
+      musik.volume -= 0.05;
+      if(musik.volume < 0) musik.volume = 0;
+    } else {
+      clearInterval(fadeOut);
+      musik.pause();
+      musik.currentTime = 0;
+      musik.volume = 1;
+      // Play It's You dari awal
+      laguSurat.currentTime = 0;
+      laguSurat.volume = 0;
+      laguSurat.play().catch(function(){});
+      var fadeIn = setInterval(function(){
+        if(laguSurat.volume < 0.7){
+          laguSurat.volume += 0.05;
+        } else {
+          laguSurat.volume = 0.7;
+          clearInterval(fadeIn);
+        }
+      }, 100);
+    }
+  }, 100);
+}
+function bukaSurat(){var env=document.getElementById('envelope'); if(env) env.classList.add('open');try{document.getElementById('musik').play()}catch(e){}setTimeout(function(){slide1.classList.remove('active');slide2.classList.add('active');initGame();},900);}
+function tiupLilin(){var api=document.getElementById('lilin-api'); if(api) api.style.display='none';setTimeout(function(){slide3.classList.remove('active');slideKado.classList.add('active');initKadoPrank();},800);}
+
+var kaburCount=0;
+function initKadoPrank(){
+var btnMau=document.getElementById('btnMau');var area=document.getElementById('kadoArea');var teks=document.getElementById('teksKabur');kaburCount=0;btnMau.style.left='20px';btnMau.style.top='20px';btnMau.textContent='Mauu ❤️';
+function pindahTombol(){
+  kaburCount++;
+  var maxX = area.clientWidth - btnMau.offsetWidth;var maxY = area.clientHeight - btnMau.offsetHeight;
+  var x = Math.random()*maxX;var y = Math.random()*maxY;
+  btnMau.style.left=x+'px';btnMau.style.top=y+'px';
+  var pesan=["Eh mau di klik 😜","Gak kenaa~","Yakin mau? 🥺","Klik yang bener dongg","Ih kaburr hehe"];
+  teks.textContent=pesan[Math.min(kaburCount-1,pesan.length-1)];
+  if(kaburCount>=5){btnMau.textContent="Mau banget! 🥰";btnMau.style.background="#ff3b7a";teks.textContent="Oke oke, klik sekarang sayang ❤️";btnMau.onclick=function(){ lanjutKeSurat(); };}
+}
+btnMau.addEventListener('mouseenter',pindahTombol);
+btnMau.addEventListener('touchstart',function(e){ e.preventDefault(); pindahTombol(); });
+btnMau.addEventListener('click',function(e){ if(kaburCount<5){ e.preventDefault(); pindahTombol(); } });
+}
+
+function pilihEngga(){slideKado.classList.remove('active');slideEngga.classList.add('active');}
+function balikDariEngga(){slideEngga.classList.remove('active');slideKado.classList.add('active');kaburCount=5;var btnMau=document.getElementById('btnMau');var teks=document.getElementById('teksKabur');btnMau.textContent="Mau banget! 🥰";btnMau.style.background="#ff3b7a";teks.textContent="Nah gitu dong, klik sekarang ❤️";btnMau.onclick=function(){ lanjutKeSurat(); };}
+
+function lanjutKeSurat(){
+  slideKado.classList.remove('active');
+  slideEngga.classList.remove('active');
+  slideBoong.classList.add('active');
+  setTimeout(function(){
+    slideBoong.classList.remove('active');
+    slide4.classList.add('active');
+    mulaiKetikSurat();
+  }, 5000);
+}
+
+function createBubble(){var b=document.createElement('div');b.className='bubble';var s=Math.random()*35+18; b.style.width=s+'px';b.style.height=s+'px';b.style.left=Math.random()*100+'vw';b.style.animationDuration=(Math.random()*4+6)+'s';document.body.appendChild(b);setTimeout(function(){b.remove()},10000);}setInterval(createBubble,900);
+
+function initGame(){
+var photos=['./img/1.jpeg','./img/1.jpeg','./img/2.jpeg','./img/2.jpeg','./img/3.jpeg','./img/3.jpeg','./img/4.jpeg','./img/4.jpeg','./img/5.jpeg','./img/5.jpeg','./img/6.jpeg','./img/6.jpeg',];
+photos.sort(function(){return 0.5-Math.random()});var grid=document.getElementById('grid');grid.innerHTML='';var matched=0,lock=false;
+photos.forEach(function(src){
+var card=document.createElement('div');card.className='card';card.dataset.src=src;
+card.innerHTML='<div class="card-inner"><div class="card-front">❤️</div><div class="card-back"><img src="'+src+'"></div></div>';
+card.addEventListener('click',function(){
+if(lock) return; if(this.classList.contains('flipped')||this.classList.contains('matched')) return;
+var flipped=grid.querySelectorAll('.card.flipped'); if(flipped.length>=2) return;
+this.classList.add('flipped');
+if(flipped.length===1){var c1=flipped[0],c2=this;lock=true;
+if(c1.dataset.src===c2.dataset.src){
+setTimeout(function(){c1.classList.remove('flipped');c2.classList.remove('flipped');c1.classList.add('matched');c2.classList.add('matched');matched+=2;lock=false;if(matched===12){setTimeout(function(){slide2.classList.remove('active');slide3.classList.add('active')},700)}},400);
+}else{setTimeout(function(){c1.classList.remove('flipped');c2.classList.remove('flipped');lock=false},850);}
+}
+});
+grid.appendChild(card);
+});
+}
+
+var teksUcapan="Happy Birthday, Perempuan cantikk yang lahir di bulan Desemberr 🥳🤍 akhirnya hari spesial kamu datang juga. hari yang selalu aku tunggu, karena di hari ini perempuan yang paling spesial itu lahir ke dunia ini \n\ndi umur kamu yang baru ini, aku berdo'a semoga banyak hal baik yang datang menghampuru kamu. semoga semua cita-cita dan keinginan kamu yang selama ini kamu simpan diam-diam, bisa satu per satu terkabulkan, semoga apa yang kamu perjuangkan selama ini pelan-pelan membuahkan hasil, dan apa yang kamu harapkan segera dipertemukan dengan waktu yang terbaik \n\nAku juga berdo'a semoga kamu selalu diberikan kesehatan, kebahagiaan, umur yang panjang, dan hati yang selalu kuat menghadapi apapun yang terjadi. semoga senyum kamu lebih sering hadir daripada air mata, semoga langkah kamu selalu dipermudah, semoga rezeki kamu dilancarkan, dan semoga Di umur kamu kali ini menjadi awal dari banyak cerita indah dalam hidup kamu. jangan terlalu keras sama diri sendiri yaa Sayangg❤️❤️, kalau capek istirahat, kalau sedih jangan dipendem sendirian, dan kalau dunia terasa berat, ingat kalau kamu tetap berharga meskipun sedang enggak baik baik saja \n\nDi hari spesial kamu ini, aku juga minta maaf ya sayangg. maaf soal selama ini aku selalu bikin kamu badmood, maaf karena belum bisa ngasih kamu apa-apa, belum bisa bahagiain kamu, belum bisa ngasih apa yang kamu mau, maaf juga karena akun masih banyak kurangnya, masih banyak hal dari aku yang belum sempurna buat kamu. maaf juga kalau respon aku ketika kamu cerita sering bikin kamu kesel, padahal niat aku nggak pernah mau bikin kamu kesel. aku tahu kadang cara aku nanggepin cerita kamu masih salah, dan aku sadar itu bikin kamu jadi engga nyaman dan ngebuat kamu engga mau cerita hal itu lagi ke aku, Tapi aku selalu berusaha untuk jadi lebih baik buat kamu. \n\naku juga mau bilang makasih banyak ya sayangg. makasih karena kamu udah sayangg bangett sama aku, sayang yang tulus bangett sampai aku sendiri kadang engga nyangka bisa di sayang segininya. Makasih atas semuannya, Makasih karena kamu udah mau upload aku di sosial media kamu, itu rasanya seneng bangett. Makasih juga karena kamu selalu muji-muji aku, selalu bikin aku merasa berharga , selalu bikin aku ngerasa dicintai. Semua itu first time buat aku, dan kamu yang pertama kali bikin aku ngerasain semua itu, makasih ya udah hadir dan udah bertahan sejauh ini sama aku. \n\nHarapan aku, semoga kamu selalu sama aku. Semoga ulang tahun depan masih aku yang nemenin kamu, masih aku yang pertama ngucaping selamat Ulang Tahunn buat kamu, Masih aku yang ada di samping kamu di hari spesial kamu ini. Semoga Kamu bisa lebih banyak Cerita sama akuu yaaa Sayangg❤️❤️, Cerita tentang aoa aja, tentang hal seneng, sedih, Capek, atau hal-hal Random sekalipun, walaupun terkadang aku suka react yang bikin kamu badmood, aku janji aku akan belajar untuk lrbih dengerin kamu, lebih ngertiin kamu, dan lebih peka sama perasaan kamu, aku mau jadi tempat kamu cerita yang paling nyaman. \n\nTerima kasih Sudah Bertahan Sejauh ini, sudah Melewati Banyak Hal Yang Mungkin Engga Semua Orang Tau. Jangan Pernah Merasa Kurang Berharga Hanya Karena Ada Hari-Hari Ketika Kamu Merasa Tidak Cukup Baik. Kamu Pntas Mendapatkan Kebahagiaan, Kasih Sayang, dan Segala Hal Baik Yang Ada Di Dunia Ini. \n\nSekali Lagi, Selamat Ulang Tahunn yaa, Desember Girl. Semoga Di Umur Kamu Sekarang Ini Menjadi Salah Satu Bab Paling Indah Dalam Perjalanan Hidupmu, Stay Pretty, Stay Happy, And Never Stop Smiling. Lots Of Love For Youu!!🎂🎂💗💗";
+
+
+function mulaiKetikSurat(){
+  gantiLaguKeSurat();
+  var i=0;var el=document.getElementById('typing-text');var box=document.querySelector('.surat-box');var overlay=document.getElementById('overlayMyGirl');var balasBox=document.getElementById('balasWaBox');
+  el.innerHTML='';if(overlay) overlay.classList.remove('show');if(balasBox) balasBox.style.display='none';
+  (function ketik(){
+    if(i<teksUcapan.length){var ch=teksUcapan.charAt(i); el.innerHTML+= ch==='\n' ? '<br>' : ch; i++;box.scrollTop = box.scrollHeight;setTimeout(ketik,60);}
+    else {setTimeout(function(){ if(overlay) overlay.classList.add('show'); }, 800);}
+  })();
+  if(overlay){
+    overlay.onclick = function(){
+      overlay.classList.remove('show');
+      var nomorWa = "6285156719576";
+      var pesanWa = "Aaaaa gemes banget 🥺💖 makasih yaa sayang udah bikinin ini, aku terharu banget";
+      var btnWa = document.getElementById('btnWa');
+      if(btnWa){ btnWa.href = "https://wa.me/" + nomorWa + "?text=" + encodeURIComponent(pesanWa); }
+      if(balasBox){ balasBox.style.display='block'; }
+    };
+  }
+}
+</script>
+</body>
+</html>
